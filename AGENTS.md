@@ -29,6 +29,9 @@ Standing docs gate (T16-⑭): `nix run .#docs-gate` — lychee link check over R
 
 `GOEXPERIMENT=jsonv2` is required by the go-finding dependency (as in linter-autoconfigure-sdk and the other auto-configurers).
 
+- `buildflow` (via `nix develop -c buildflow` here; `--dry-run --verbose` first) is the
+  canonical gate; never overlap two full BuildFlow runs (SQLITE_BUSY on every checkpoint).
+
 ## Architecture (4 pkg packages + cmd/)
 
 - `pkg/surface` — the **mini SDK**: `Discover(root) → Surface` (walks go.mod/go.work/toolchain directives/flake.nix/.github/workflows, skips vendor/node_modules/.git/result) + `Analyze(Surface) → []Issue`. Pure: reads files, writes nothing. `ParseDirective` is the single go.mod/go.work parsing entry point shared by discovery AND fix verification, so a fix is checked with exactly the code that detected it; `ParseCIPins` carries the same single-entry-point contract for CI `go-version:` pins. Domain strings are named types (`Rule`, `GoVersion`, `ModulePath`, `FilePath`) — the branching-flow gate enforces this on pkg/ structs and params, matching go-finding's branded-type convention.
