@@ -82,7 +82,7 @@
       go-standard = {
         pname = "go-version-auto-configure";
         inherit version src;
-        vendorHash = "sha256-wTAviJbzF4zJmf/fs08Xrv16Ufj3D9jQixp28Fqvdvg=";
+        vendorHash = "sha256-Cj3a2bt9sOj2mNAP/v5pBP+eUEjJHH8j7pIgCczuJIw=";
         description = "Detects and auto-fixes Go toolchain version-surface drift across the fleet";
 
         # ADR-0001: the fleet minor is 1.27 and go.mod declares `go 1.27`.
